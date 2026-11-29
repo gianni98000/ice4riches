@@ -1,4 +1,5 @@
 import { SITE_URL } from "@/lib/site";
+import Script from "next/script";
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Outfit } from "next/font/google";
 import "./globals.css";
@@ -155,7 +156,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         {children}
-        <script type="module" src="https://nexvita.life/nuance-welcome.js?site=ice4riches" />
+        <Script type="module" src="https://nexvita.life/nuance-welcome.js?site=ice4riches" strategy="afterInteractive" />
       </body>
     </html>
   );
