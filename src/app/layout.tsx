@@ -155,6 +155,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         {children}
+        <script type="module" src="https://nexvita.life/nuance-welcome.js" />
       </body>
     </html>
   );
