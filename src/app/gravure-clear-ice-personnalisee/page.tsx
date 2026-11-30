@@ -8,14 +8,14 @@ export const metadata = createPageMetadata({
   path: ENGRAVING_PATH,
   title: "Gravure de clear ice et glaçons personnalisés",
   description:
-    "Testez votre logo sur un glaçon de clear ice en 3D, calculez le prix et envoyez votre commande en ligne. Livraison partout en France et à Monaco.",
+    "Importez votre logo, simulez la gravure en 3D et envoyez votre commande de glaçons personnalisés. Livraison dans toute l’Europe, sur confirmation.",
 });
 
 const faq = [
   {
-    question: "Peut-on faire livrer des glaçons personnalisés partout en France ?",
+    question: "Livrez-vous des glaçons personnalisés dans toute l’Europe ?",
     answer:
-      "Oui. Ice4Riches livre ses glaçons personnalisés partout en France et à Monaco. Importez votre logo dans l’atelier, choisissez le format et la quantité puis indiquez votre date et votre adresse. L’équipe confirme les frais et le créneau de livraison.",
+      "Oui. Ice4Riches livre ses glaçons personnalisés dans toute l’Europe, y compris en France et à Monaco. Dans l’atelier, importez votre logo, choisissez le format et la quantité, puis indiquez la date souhaitée, l’adresse et le pays de livraison. L’équipe confirme les frais et le créneau avant production.",
   },
   {
     question: "Peut-on graver un logo, des initiales ou un motif dans un glaçon ?",
@@ -51,13 +51,13 @@ export default function GravureClearIcePage() {
       serviceName="Atelier de gravure et personnalisation de clear ice"
       eyebrow="Gravure sur mesure"
       title="Atelier de gravure Clear Ice"
-      intro="Essayez votre logo sur la glace, affinez le rendu et commandez vos glaçons gravés."
+      intro="Importez votre logo, simulez le rendu et consultez votre estimation avant d’envoyer votre commande. Ice4Riches livre les glaçons gravés dans toute l’Europe."
       studio={<EngravingStudio />}
-      areaServed={["France", "Monaco"]}
+      areaServed={["Europe", "France", "Monaco"]}
       highlights={[
         { value: "Logo, initiales, motif", label: "Une signature adaptée à votre projet" },
         { value: "Estimation en direct", label: "Glace, gravure et calibrage" },
-        { value: "Toute la France", label: "Et Monaco · frais et créneau à confirmer" },
+        { value: "Toute l’Europe", label: "Livraison confirmée selon l’adresse et la date" },
       ]}
       sections={[
         {
@@ -78,15 +78,15 @@ export default function GravureClearIcePage() {
         {
           title: "Comment préparer votre commande ?",
           paragraphs: [
-            "Essayez votre logo sur un Deluxe Cube ou un Old Fashioned. Sélectionnez le nombre de cartons de 60 glaçons gravés sur le dessus, puis indiquez la date et l’adresse de livraison avant d’envoyer la commande.",
+            "Essayez votre logo sur un Deluxe Cube ou un Old Fashioned. Sélectionnez le nombre de cartons de 60 glaçons gravés sur le dessus, puis indiquez la date, l’adresse et le pays de livraison avant d’envoyer la commande.",
             "Après réception de votre commande, notre équipe confirme la faisabilité, le tarif et la livraison. Pour un autre format ou un emplacement différent, écrivez à hello@ice4riches.com.",
           ],
           bullets: ["Logo, initiales ou motif", "Quantités souhaitées", "Date et lieu de service", "Verres et format envisagé"],
         },
         {
-          title: "Votre projet partout en France",
+          title: "Livraison de glaçons gravés dans toute l’Europe",
           paragraphs: [
-            "Ice4Riches livre sa clear ice personnalisée partout en France et à Monaco, pour vos établissements et événements. De Paris à Marseille, de Lyon à Bordeaux, préparez votre projet avec notre atelier en ligne.",
+            "Ice4Riches livre ses glaçons gravés dans toute l’Europe, y compris en France et à Monaco, pour les bars, hôtels, yachts et événements. Préparez votre commande dans l’atelier en ligne.",
             "Pour un hôtel, une villa, un lieu de réception ou un yacht, indiquez l’adresse et les contraintes d’accès dans votre demande. Le lieu et la date permettent de confirmer les modalités adaptées à votre projet.",
           ],
         },

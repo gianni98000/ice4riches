@@ -86,7 +86,7 @@ export function SeoLandingPage({
           "@id": `${SITE_URL}/#organization`,
         },
         areaServed: areaServed?.map((name) => ({
-          "@type": name === "France" ? "Country" : "City",
+          "@type": name === "Europe" ? "Place" : ["France", "Monaco"].includes(name) ? "Country" : "City",
           name,
         })) ?? "Worldwide" } : {}),
         ...(entityType === "Article" ? { headline: title, inLanguage: "fr-FR", author: { "@id": `${SITE_URL}/#organization` } } : {}),

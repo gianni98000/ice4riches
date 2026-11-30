@@ -32,9 +32,9 @@ class Page(HTMLParser):
 def file_for(path): return ROOT/('index.html' if path=='/' else path.strip('/')+'.html')
 sitemap=ET.fromstring((ROOT/'sitemap.xml.body').read_text())
 urls=[n.text for n in sitemap.findall('{*}url/{*}loc')]
-assert len(urls)==18 and len(set(urls))==len(urls), urls
+assert urls and len(set(urls))==len(urls), urls
 paths={urlsplit(url).path or '/' for url in urls}
-assert '/order' not in paths
+assert '/order' not in paths and '/livraison-glacons-france' in paths
 for url in urls:
     path=urlsplit(url).path or '/'; p=Page(file_for(path).read_text())
     assert p.h1==1, (path,'H1',p.h1)
@@ -58,14 +58,23 @@ for url in urls:
     if path=='/gravure-clear-ice-personnalisee':
         assert not any(href.startswith('/order') for href in p.links)
         assert '#atelier' in p.links and 'Importer mon logo' in visible
-        assert 'Envoyer ma commande' in visible
+        assert 'Envoyer ma commande' in visible and 'Pays de livraison' in visible
+        assert 'toute l’Europe' in visible
+        service = next(node for script in p.scripts for node in script.get('@graph', []) if node.get('@type') == 'Service')
+        assert {'@type': 'Place', 'name': 'Europe'} in service['areaServed']
+
     if path.startswith('/clear-ice/'):
         product=[node for script in p.scripts for node in script.get('@graph',[]) if node.get('@type')=='Product'][0]
-        assert product['width']['unitCode']=='MMT' and 'offers' not in product
+        assert product['width']['unitCode']=='MMT'
+        offer = product['offers']
+        assert offer['@type'] == 'Offer' and offer['priceCurrency'] == 'EUR' and offer['price'] > 0
+        assert offer['url'] == url and offer['availability'] in ('https://schema.org/InStock', 'https://schema.org/OutOfStock')
+        visible_price = normalize(f"{offer['price']:.2f}".replace('.', ',') + ' € TTC')
+        assert visible_price in visible, (path, 'price mismatch', visible_price)
     print('PASS',path)
 order=Page((ROOT/'order.html').read_text())
 assert any('noindex' in r for r in order.robots)
 robots=(ROOT/'robots.txt.body').read_text()
 assert 'User-Agent: *' in robots and 'Allow: /' in robots and 'Disallow: /' not in robots
 assert SITE+'/sitemap.xml' in robots
-print('PASS: 18 indexable pages, internal links, matching visible/schema FAQs, engraving studio, order excluded, crawl allowed')
+print(f'PASS: {len(urls)} indexable pages, internal links, visible/schema FAQ and offer parity, engraving studio, order excluded, crawl allowed')

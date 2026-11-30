@@ -14,7 +14,7 @@ export default function ClearIcePage() {
     <SeoLandingPage
       path="/clear-ice" serviceName="Guide de la clear ice Ice4Riches" entityType="Article"
       eyebrow="Le guide Clear Ice" title="Clear ice : choisir sa glace transparente"
-      intro="La clear ice, ou glace cristalline, est une glace transparente utilisée pour présenter les cocktails et les spiritueux. Ice4Riches propose quatre formats de glaçons pour les bars, hôtels, restaurants, yachts et événements, ainsi qu’une prestation de gravure et de personnalisation sur devis."
+      intro="La clear ice, ou glace cristalline, est une glace transparente utilisée pour présenter les cocktails et les spiritueux. Ice4Riches propose quatre formats pour les bars, hôtels, restaurants, yachts et événements. Dans l’atelier de gravure, vous pouvez simuler votre logo sur la glace, obtenir une estimation et envoyer votre commande de glaçons gravés, livrés dans toute l’Europe."
       highlights={[
         { value: "4 formats", label: "Cube, Old Fashioned, Collins et sphère" },
         { value: "Le bon verre", label: "Dimensions et usages à comparer avant la commande" },
@@ -35,13 +35,13 @@ export default function ClearIcePage() {
         ] },
         { title: "Comment demander une gravure de clear ice ?", paragraphs: [
           "Pour des glaçons personnalisés avec un logo, des initiales ou un motif, importez votre visuel dans l’atelier de gravure Ice4Riches.",
-          "L’atelier propose un aperçu sur deux formats, une estimation et l’envoi de la commande en ligne. L’équipe valide le visuel et les modalités avant production.",
+          "L’atelier propose un aperçu sur deux formats, une estimation et l’envoi de la commande en ligne. Les glaçons gravés sont livrés dans toute l’Europe. L’équipe confirme le visuel, le tarif et la livraison avant production.",
         ] },
       ]}
       faq={[
         { question: "Clear ice et glaçons transparents désignent-ils le même produit ?", answer: "Oui. Clear ice est l’expression anglaise utilisée pour la glace transparente, également appelée glace cristalline. Il faut ensuite préciser le format, les dimensions et les quantités recherchés." },
         { question: "Ice4Riches propose-t-il de la clear ice aux professionnels ?", answer: "Oui. Ice4Riches s’adresse aux bars, hôtels, restaurants, traiteurs, yachts et organisateurs d’événements. Les besoins récurrents et les réceptions ponctuelles sont étudiés en fonction des formats, volumes, dates et lieux de service." },
-        { question: "La clear ice peut-elle porter mon logo ?", answer: "Ice4Riches propose une prestation de gravure et personnalisation avec logo, initiales ou motif dans l’atelier de gravure. La faisabilité et le rendu sont étudiés selon le visuel et le format envisagé." },
+        { question: "La clear ice peut-elle porter mon logo ?", answer: "Ice4Riches propose une prestation de gravure et personnalisation avec logo, initiales ou motif dans l’atelier de gravure. La faisabilité et le rendu sont étudiés selon le visuel et le format envisagé. La livraison des glaçons gravés est proposée dans toute l’Europe." },
         { question: "La clear ice fond-elle toujours moins vite ?", answer: "Non. La transparence ne garantit pas une durée de fonte. La taille, la forme, la masse de glace, les températures et le mouvement dans le verre influencent le refroidissement et la dilution." },
       ]}
       relatedLinks={[
@@ -59,7 +59,7 @@ export default function ClearIcePage() {
             <tbody>{ICE_FORMATS.map((format) => <tr key={format.id} className="border-b border-white/15"><th scope="row" className="p-3"><Link className="underline underline-offset-4" href={`/clear-ice/${format.id}`}>{format.title}</Link></th><td className="whitespace-nowrap p-3">{format.dimensions}</td><td className="p-3">{format.use}</td></tr>)}</tbody>
           </table>
         </div>
-        <p className="mt-5 text-sm leading-6 text-white/70">Les fiches détaillent les dimensions et les points à vérifier dans votre verre. Les prix et conditionnements à jour restent dans le catalogue.</p>
+        <p className="mt-5 text-sm leading-6 text-white/70">Les fiches détaillent les dimensions, les conditionnements et les prix du catalogue, ainsi que les mesures à vérifier dans votre verre.</p>
       </section>
     </SeoLandingPage>
   );

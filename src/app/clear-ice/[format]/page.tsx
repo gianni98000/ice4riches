@@ -4,10 +4,14 @@ import { SeoLandingPage } from "@/components/seo-landing-page";
 import { createPageMetadata } from "@/lib/metadata";
 import { ICE_FORMATS } from "@/lib/ice-fit";
 import { FORMAT_DETAILS } from "@/lib/format-details";
+import { getOrderProducts } from "@/lib/order-catalog";
 import { SITE_URL } from "@/lib/site";
 
 type Props = { params: Promise<{ format: string }> };
 export const dynamicParams = false;
+export const revalidate = 300;
+
+const priceFormatter = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
 export function generateStaticParams() { return ICE_FORMATS.map((format) => ({ format: format.id })); }
 export async function generateMetadata({ params }: Props) {
   const { format: id } = await params;
@@ -22,6 +26,15 @@ export default async function ClearIceFormatPage({ params }: Props) {
   const format = ICE_FORMATS.find((item) => item.id === id);
   if (!format) notFound();
   const detail = FORMAT_DETAILS[format.id];
+  const products = await getOrderProducts();
+  const product = products.find((item) => item.category === "Ice" && item.name.startsWith(format.match));
+  const offer = product && {
+    "@type": "Offer",
+    url: `${SITE_URL}/clear-ice/${format.id}`,
+    price: product.price,
+    priceCurrency: "EUR",
+    availability: product.available ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+  };
   const passage = (format.shape === "sphere" ? format.width : Math.hypot(format.width, format.depth)) + 4;
   return (
     <SeoLandingPage
@@ -33,11 +46,14 @@ export default async function ClearIceFormatPage({ params }: Props) {
         width: { "@type": "QuantitativeValue", value: format.width, unitCode: "MMT" },
         depth: { "@type": "QuantitativeValue", value: format.depth, unitCode: "MMT" },
         height: { "@type": "QuantitativeValue", value: format.height, unitCode: "MMT" },
+        ...(offer && { offers: offer }),
       }}
       highlights={[
         { value: format.dimensions, label: "Dimensions du format" },
         { value: format.title, label: format.use },
-        { value: "Sur confirmation", label: "Disponibilité et livraison à valider avec notre équipe" },
+        product
+          ? { value: `${priceFormatter.format(product.price)} TTC`, label: [product.caption, product.available ? "Disponible au catalogue" : "Indisponible au catalogue"].filter(Boolean).join(" · ") }
+          : { value: "Sur confirmation", label: "Disponibilité et livraison à valider avec notre équipe" },
       ]}
       sections={[
         { title: detail.heading, paragraphs: [detail.advice] },
@@ -50,13 +66,13 @@ export default async function ClearIceFormatPage({ params }: Props) {
           "Ice4Riches livre partout en France et à Monaco. Notre équipe confirme les frais et le créneau selon votre adresse et vos quantités. Un panier préparé ne constitue pas une confirmation de livraison.",
         ] },
         { title: "Vous souhaitez une gravure ?", paragraphs: [
-          "L’atelier en ligne permet d’essayer votre logo sur le Deluxe Cube ou l’Old Fashioned, de calculer un prix et de commander. Pour un autre format ou un emplacement différent, contactez hello@ice4riches.com.",
+          "L’atelier en ligne permet d’essayer votre logo sur le Deluxe Cube ou l’Old Fashioned, d’obtenir une estimation et d’envoyer une commande avec livraison dans toute l’Europe. Pour un autre format ou un emplacement différent, contactez hello@ice4riches.com.",
         ] },
       ]}
       faq={[
         { question: `Quelles sont les dimensions du format ${format.title} ?`, answer: `Le format ${format.title} Ice4Riches mesure ${format.dimensions}. Il est présenté pour les usages suivants : ${format.use.toLowerCase()}. Vérifiez les dimensions intérieures du verre avant de choisir.` },
         { question: detail.question, answer: detail.answer },
-        { question: "Où trouver le prix et le conditionnement à jour ?", answer: "Les prix TTC et le nombre de pièces sont affichés dans le catalogue de commande Ice4Riches. Les disponibilités et modalités sont confirmées avec l’équipe après réception de votre demande. La gravure fait l’objet d’un devis séparé." },
+        { question: "Où trouver le prix et le conditionnement à jour ?", answer: "Les prix TTC et le nombre de pièces sont affichés dans le catalogue de commande Ice4Riches. Les disponibilités et modalités sont confirmées avec l’équipe après réception de votre demande. Pour une personnalisation, consultez l’estimation dans l’atelier de gravure." },
       ]}
       relatedLinks={[
         { href: "/#ice-lab", title: "Vérifier votre verre dans Ice Lab", description: "Comparez vos mesures aux dimensions de la glace avec nos marges de service." },

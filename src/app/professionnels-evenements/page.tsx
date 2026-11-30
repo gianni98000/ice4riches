@@ -66,7 +66,7 @@ export default function ProfessionnelsEvenementsPage() {
           title: "Gravure et personnalisation de Clear Ice",
           paragraphs: [
             "Ice4Riches propose des glaçons personnalisés : logo d’un hôtel ou d’une marque, initiales pour un mariage, motif pour une réception ou un lancement. La gravure apporte une signature visuelle à vos cocktails, dans les bars, sur les yachts et lors de vos événements.",
-            "Depuis l’atelier de gravure, importez votre visuel, simulez le rendu et le prix, puis envoyez votre commande avec la date et le lieu de livraison. Le format de glace, l’emplacement du motif, la faisabilité, le tarif et le délai sont confirmés selon le projet.",
+            "Depuis l’atelier de gravure, importez votre visuel, simulez le rendu et le prix, puis envoyez votre commande avec la date et le lieu de livraison. La livraison des glaçons gravés est proposée dans toute l’Europe. L’équipe confirme la faisabilité, le tarif et les modalités selon le projet.",
           ],
         },
         {

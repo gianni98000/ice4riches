@@ -99,7 +99,7 @@ export function EngravingStudio() {
       submission.current, FORMATS[format].name + " · " + FORMATS[format].size,
       `${boxes} cartons · ${price.quantity} glaçons · gravure sur le dessus`,
       `Motif ${size} mm · tons ${tone === "dark" ? "foncés" : "clairs"} · seuil ${threshold} · ${mark.status}`,
-      DELIVERY_LABELS[delivery],
+      `${DELIVERY_LABELS[delivery]} · ${String(data.get("pays") ?? "").trim()}`,
       `${money(price.ht)} HT · TVA ${money(price.vat)} · ${money(price.ttc)} TTC${price.shipping === null ? " hors livraison" : ""}`,
     ].join("\n"));
     try {
@@ -234,9 +234,10 @@ export function EngravingStudio() {
                 <label>Date souhaitée<input type="date" name="date-souhaitee" required onFocus={(event) => { event.currentTarget.min = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }} /></label>
               </div>
               <label>Adresse de livraison<input name="adresse" required maxLength={250} autoComplete="street-address" placeholder="Rue, code postal et ville" /></label>
+              <label>Pays de livraison<input name="pays" required maxLength={100} autoComplete="country-name" /></label>
               <label htmlFor="engraving-delivery">Livraison</label>
               <select id="engraving-delivery" value={delivery} name="livraison" onChange={(event) => setDelivery(event.target.value as Delivery)}>
-                <option value="other">Toute la France et Monaco · tarif sur confirmation</option>
+                <option value="other">{DELIVERY_LABELS.other}</option>
                 <option value="cannes-1">Cannes · 1 tournée</option>
                 <option value="cannes-2">Cannes · 2 tournées</option>
               </select>

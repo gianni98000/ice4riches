@@ -40,8 +40,8 @@ export default function LivraisonGlaconsFrancePage() {
         {
           title: "Des glaçons personnalisés, livrés à votre événement",
           paragraphs: [
-            "La livraison nationale concerne aussi la clear ice personnalisée. Importez votre logo, vos initiales ou votre motif dans l’atelier, visualisez le rendu sur la glace et préparez votre commande en ligne.",
-            "Notre équipe valide le visuel, la faisabilité, le tarif et les modalités de livraison avant production. Pour un projet à l’international, contactez-nous avec le lieu, la date et les quantités souhaitées.",
+            "Les glaçons personnalisés sont livrés partout en France et dans toute l’Europe. Importez votre logo, vos initiales ou votre motif dans l’atelier, visualisez le rendu sur la glace et préparez votre commande en ligne.",
+            "Indiquez le pays, l’adresse et la date souhaitée. Notre équipe confirme le visuel, la faisabilité, le tarif et les modalités de livraison avant production.",
           ],
         },
       ]}
