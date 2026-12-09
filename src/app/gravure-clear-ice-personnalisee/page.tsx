@@ -8,7 +8,7 @@ export const metadata = createPageMetadata({
   path: ENGRAVING_PATH,
   title: "Gravure de clear ice et glaçons personnalisés",
   description:
-    "Importez votre logo, simulez la gravure en 3D et envoyez votre commande de glaçons personnalisés. Livraison dans toute l’Europe, sur confirmation.",
+    "Importez votre logo, simulez la gravure en 3D et demandez un devis pour vos glaçons personnalisés. Livraison dans toute l’Europe, sur confirmation.",
 });
 
 const faq = [
@@ -35,12 +35,12 @@ const faq = [
   {
     question: "Comment envoyer mon logo pour la gravure ?",
     answer:
-      "Déposez votre fichier PNG, JPG, WebP ou SVG dans l’atelier. Le diagnostic en ligne aide à repérer les détails fins ou les aplats. Le fichier et le motif sélectionné sont transmis avec votre commande pour validation.",
+      "Déposez votre fichier PNG, JPG, WebP ou SVG dans l’atelier. Le diagnostic en ligne aide à repérer les détails fins ou les aplats. Le fichier et le motif sélectionné sont transmis avec votre demande de devis pour validation.",
   },
   {
-    question: "Comment commander des glaçons personnalisés ?",
+    question: "Comment demander un devis pour des glaçons personnalisés ?",
     answer:
-      "Vous pouvez envoyer votre commande directement depuis l’atelier. Ice4Riches vous contacte pour confirmer le logo, le tarif et la livraison, puis le paiement intégral se fait par virement avant production.",
+      "Envoyez votre demande depuis l’atelier. Ice4Riches vous contacte pour confirmer le logo, le tarif et la livraison. Si vous acceptez le devis, le paiement intégral se fait par virement avant production.",
   },
 ];
 
@@ -51,7 +51,7 @@ export default function GravureClearIcePage() {
       serviceName="Atelier de gravure et personnalisation de clear ice"
       eyebrow="Gravure sur mesure"
       title="Atelier de gravure Clear Ice"
-      intro="Importez votre logo, simulez le rendu et consultez votre estimation avant d’envoyer votre commande. Ice4Riches livre les glaçons gravés dans toute l’Europe."
+      intro="Importez votre logo, simulez le rendu et consultez votre estimation avant de demander un devis. Ice4Riches livre les glaçons gravés dans toute l’Europe."
       studio={<EngravingStudio />}
       areaServed={["Europe", "France", "Monaco"]}
       highlights={[
@@ -76,17 +76,17 @@ export default function GravureClearIcePage() {
           bullets: ["Bars et hôtels", "Mariages et réceptions privées", "Événements de marque", "Yachts et conciergeries"],
         },
         {
-          title: "Comment préparer votre commande ?",
+          title: "Comment préparer votre demande de devis ?",
           paragraphs: [
-            "Essayez votre logo sur un Deluxe Cube ou un Old Fashioned. Sélectionnez le nombre de cartons de 60 glaçons gravés sur le dessus, puis indiquez la date, l’adresse et le pays de livraison avant d’envoyer la commande.",
-            "Après réception de votre commande, notre équipe confirme la faisabilité, le tarif et la livraison. Pour un autre format ou un emplacement différent, écrivez à hello@ice4riches.com.",
+            "Essayez votre logo sur un Deluxe Cube ou un Old Fashioned. Sélectionnez le nombre de cartons de 60 glaçons gravés sur le dessus, puis indiquez la date, l’adresse et le pays de livraison avant d’envoyer votre demande de devis.",
+            "Après réception de votre demande, notre équipe confirme la faisabilité, le tarif et la livraison. Pour un autre format ou un emplacement différent, écrivez à hello@ice4riches.com.",
           ],
           bullets: ["Logo, initiales ou motif", "Quantités souhaitées", "Date et lieu de service", "Verres et format envisagé"],
         },
         {
           title: "Livraison de glaçons gravés dans toute l’Europe",
           paragraphs: [
-            "Ice4Riches livre ses glaçons gravés dans toute l’Europe, y compris en France et à Monaco, pour les bars, hôtels, yachts et événements. Préparez votre commande dans l’atelier en ligne.",
+            "Ice4Riches livre ses glaçons gravés dans toute l’Europe, y compris en France et à Monaco, pour les bars, hôtels, yachts et événements. Demandez votre devis dans l’atelier.",
             "Pour un hôtel, une villa, un lieu de réception ou un yacht, indiquez l’adresse et les contraintes d’accès dans votre demande. Le lieu et la date permettent de confirmer les modalités adaptées à votre projet.",
           ],
         },

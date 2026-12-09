@@ -40,6 +40,7 @@ type SeoLandingPageProps = {
   areaServed?: string[];
   children?: ReactNode;
   studio?: ReactNode;
+  heroLink?: { href: string; label: string };
   entityType?: "Service" | "Article" | "Product";
   entityProperties?: Record<string, unknown>;
 };
@@ -57,6 +58,7 @@ export function SeoLandingPage({
   areaServed,
   children,
   studio,
+  heroLink,
   entityType = "Service",
   entityProperties = {},
 }: SeoLandingPageProps) {
@@ -128,7 +130,7 @@ export function SeoLandingPage({
     <div className="min-h-screen overflow-hidden bg-[#0f0f0f]">
       <JsonLd data={structuredData} />
 
-      <SiteHeader action={studio ? { href: "#atelier", label: "Créer mon glaçon" } : undefined} />
+      <SiteHeader action={studio ? { href: "#atelier", label: "Demander un devis" } : undefined} />
 
       <main>
         <section className={studio ? "relative overflow-hidden px-4 pb-12 pt-24 sm:px-6 md:pt-32" : "relative overflow-hidden px-6 pb-24 pt-36 md:pb-32 md:pt-44"}>
@@ -156,6 +158,14 @@ export function SeoLandingPage({
             <p className={studio ? "mx-auto mt-3 max-w-2xl text-base leading-7 text-[#f5f3ef]/75 md:text-lg" : "mx-auto mt-8 max-w-3xl text-lg font-light leading-8 text-[#f5f3ef]/65 md:text-xl"}>
               {intro}
             </p>
+            {heroLink && (
+              <Link
+                href={heroLink.href}
+                className="mt-6 inline-block font-semibold text-[#c9a962] underline underline-offset-4 hover:text-[#f5f3ef]"
+              >
+                {heroLink.label}
+              </Link>
+            )}
             {studio ?? <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
               <a
                 href={ORDER_URL}

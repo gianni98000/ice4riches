@@ -58,7 +58,7 @@ for url in urls:
     if path=='/gravure-clear-ice-personnalisee':
         assert not any(href.startswith('/order') for href in p.links)
         assert '#atelier' in p.links and 'Importer mon logo' in visible
-        assert 'Envoyer ma commande' in visible and 'Pays de livraison' in visible
+        assert 'Demander un devis' in visible and 'Pays de livraison' in visible
         assert 'toute l’Europe' in visible
         service = next(node for script in p.scripts for node in script.get('@graph', []) if node.get('@type') == 'Service')
         assert {'@type': 'Place', 'name': 'Europe'} in service['areaServed']
