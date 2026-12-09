@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { SeoLandingPage } from "@/components/seo-landing-page";
 import { createPageMetadata } from "@/lib/metadata";
+import { ENGRAVING_PATH } from "@/lib/engraving";
 import { ICE_FORMATS } from "@/lib/ice-fit";
 
 export const metadata = createPageMetadata({
   path: "/clear-ice",
   title: "Clear ice : glaçons transparents, formats et gravure",
-  description: "Qu’est-ce que la clear ice ? Comparez les formats Ice4Riches, choisissez votre verre et préparez une livraison ou une gravure personnalisée dans l’atelier.",
+  description: "Qu’est-ce que la clear ice ? Comparez les formats Ice4Riches, choisissez votre verre et demandez un devis pour vos glaçons gravés avec logo, livrés dans toute l’Europe.",
 });
 
 export default function ClearIcePage() {
@@ -14,7 +15,8 @@ export default function ClearIcePage() {
     <SeoLandingPage
       path="/clear-ice" serviceName="Guide de la clear ice Ice4Riches" entityType="Article"
       eyebrow="Le guide Clear Ice" title="Clear ice : choisir sa glace transparente"
-      intro="La clear ice, ou glace cristalline, est une glace transparente utilisée pour présenter les cocktails et les spiritueux. Ice4Riches propose quatre formats pour les bars, hôtels, restaurants, yachts et événements. Dans l’atelier de gravure, vous pouvez simuler votre logo sur la glace, obtenir une estimation et envoyer votre commande de glaçons gravés, livrés dans toute l’Europe."
+      intro="La clear ice, ou glace cristalline, est une glace transparente utilisée pour présenter les cocktails et les spiritueux. Ice4Riches propose quatre formats pour les bars, hôtels, restaurants, yachts et événements. Dans l’atelier de gravure, vous pouvez simuler votre logo sur la glace, obtenir une estimation et demander un devis pour des glaçons gravés, livrés dans toute l’Europe."
+      heroLink={{ href: ENGRAVING_PATH, label: "Glaçons gravés avec votre logo — livraison en Europe" }}
       highlights={[
         { value: "4 formats", label: "Cube, Old Fashioned, Collins et sphère" },
         { value: "Le bon verre", label: "Dimensions et usages à comparer avant la commande" },
@@ -35,7 +37,7 @@ export default function ClearIcePage() {
         ] },
         { title: "Comment demander une gravure de clear ice ?", paragraphs: [
           "Pour des glaçons personnalisés avec un logo, des initiales ou un motif, importez votre visuel dans l’atelier de gravure Ice4Riches.",
-          "L’atelier propose un aperçu sur deux formats, une estimation et l’envoi de la commande en ligne. Les glaçons gravés sont livrés dans toute l’Europe. L’équipe confirme le visuel, le tarif et la livraison avant production.",
+          "L’atelier propose un aperçu sur deux formats, une estimation et une demande de devis. Les glaçons gravés sont livrés dans toute l’Europe. L’équipe confirme le visuel, le tarif et la livraison avant production.",
         ] },
       ]}
       faq={[
@@ -45,7 +47,7 @@ export default function ClearIcePage() {
         { question: "La clear ice fond-elle toujours moins vite ?", answer: "Non. La transparence ne garantit pas une durée de fonte. La taille, la forme, la masse de glace, les températures et le mouvement dans le verre influencent le refroidissement et la dilution." },
       ]}
       relatedLinks={[
-        { href: "/gravure-clear-ice-personnalisee", title: "Gravure et glaçons personnalisés", description: "Testez votre logo, calculez le prix et commandez vos glaçons gravés." },
+        { href: ENGRAVING_PATH, title: "Gravure et glaçons personnalisés", description: "Testez votre logo, estimez votre prix et demandez un devis." },
         { href: "/glacons-pour-cocktails", title: "Le guide des cocktails", description: "Comparez les formats selon les verres, recettes et conditions de service." },
         { href: "/livraison-glacons-france", title: "Livraison partout en France", description: "Choisissez vos formats et préparez votre livraison, quelle que soit votre ville." },
       ]}

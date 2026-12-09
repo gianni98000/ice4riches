@@ -31,7 +31,7 @@ const homeFaq = [
   {
     question: "Peut-on personnaliser ou faire graver sa Clear Ice ?",
     answer:
-      "Oui. Ice4Riches propose la gravure et la personnalisation de Clear Ice avec un logo, des initiales ou un motif pour les bars, hôtels, marques et événements privés. Importez votre visuel dans l’atelier, essayez-le en 3D et calculez votre prix. Vous pouvez ensuite envoyer votre commande en ligne. Les glaçons gravés sont livrés dans toute l’Europe. L’équipe confirme le motif et les modalités de livraison.",
+      "Oui. Ice4Riches propose la gravure et la personnalisation de Clear Ice avec un logo, des initiales ou un motif pour les bars, hôtels, marques et événements privés. Importez votre visuel dans l’atelier, essayez-le en 3D et calculez votre prix. Vous pouvez ensuite demander un devis directement dans l’atelier. Les glaçons gravés sont livrés dans toute l’Europe. L’équipe confirme le motif et les modalités de livraison.",
   },
   {
     question: "Qu’est-ce que la glace cristalline ?",
@@ -134,7 +134,7 @@ export default async function Home() {
         <section className="clear-ice-intro" aria-labelledby="clear-ice-offer">
           <h2 id="clear-ice-offer">Clear ice et gravure sur mesure.</h2>
           <p>Ice4Riches fournit des glaçons transparents pour les cocktails des bars, hôtels, restaurants, yachts et événements. Cube, Old Fashioned, Collins ou sphère : choisissez votre format, avec livraison partout en France et à Monaco. Pour l’international, contactez notre équipe.</p>
-          <p>Importez votre logo dans notre atelier de gravure pour le voir sur la glace, obtenir une estimation et envoyer votre commande. Nous livrons les glaçons gravés dans toute l’Europe.</p>
+          <p>Importez votre logo dans notre atelier de gravure pour le voir sur la glace, obtenir une estimation et demander un devis. Nous livrons les glaçons gravés dans toute l’Europe.</p>
           <div><Link href="/clear-ice">Comprendre et choisir la clear ice →</Link><Link href={ENGRAVING_PATH}>Essayer l’atelier de gravure</Link></div>
         </section>
         <IceLab products={catalog.filter((p) => p.category === "Ice")} />
@@ -275,10 +275,10 @@ export default async function Home() {
             </p>
             <p>
               Testez votre logo sur un glaçon en 3D, choisissez votre format et
-              commandez directement dans l’atelier.
+              demandez votre devis directement dans l’atelier.
             </p>
             <Link className="button" href={ENGRAVING_PATH}>
-              Créer ma signature
+              Demander un devis
             </Link>
             <a className="text-link" href={ORDER_ACCESSORIES_URL}>
               Voir les outils de service

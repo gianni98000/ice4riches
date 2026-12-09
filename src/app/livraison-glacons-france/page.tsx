@@ -40,7 +40,7 @@ export default function LivraisonGlaconsFrancePage() {
         {
           title: "Des glaçons personnalisés, livrés à votre événement",
           paragraphs: [
-            "Les glaçons personnalisés sont livrés partout en France et dans toute l’Europe. Importez votre logo, vos initiales ou votre motif dans l’atelier, visualisez le rendu sur la glace et préparez votre commande en ligne.",
+            "Les glaçons personnalisés sont livrés partout en France et dans toute l’Europe. Importez votre logo, vos initiales ou votre motif dans l’atelier, visualisez le rendu sur la glace et demandez votre devis dans l’atelier.",
             "Indiquez le pays, l’adresse et la date souhaitée. Notre équipe confirme le visuel, la faisabilité, le tarif et les modalités de livraison avant production.",
           ],
         },
@@ -61,7 +61,7 @@ export default function LivraisonGlaconsFrancePage() {
       ]}
       relatedLinks={[
         { href: "/clear-ice", title: "Choisir votre clear ice", description: "Comparez les quatre formats et leurs usages dans le verre." },
-        { href: "/gravure-clear-ice-personnalisee", title: "Personnaliser vos glaçons", description: "Essayez votre logo et préparez votre commande dans l’atelier de gravure." },
+        { href: "/gravure-clear-ice-personnalisee", title: "Personnaliser vos glaçons", description: "Essayez votre logo et demandez un devis dans l’atelier de gravure." },
         { href: "/professionnels-evenements", title: "Professionnels et événements", description: "Préparez vos quantités et les informations utiles pour votre service." },
       ]}
     />

@@ -66,7 +66,7 @@ export default async function ClearIceFormatPage({ params }: Props) {
           "Ice4Riches livre partout en France et à Monaco. Notre équipe confirme les frais et le créneau selon votre adresse et vos quantités. Un panier préparé ne constitue pas une confirmation de livraison.",
         ] },
         { title: "Vous souhaitez une gravure ?", paragraphs: [
-          "L’atelier en ligne permet d’essayer votre logo sur le Deluxe Cube ou l’Old Fashioned, d’obtenir une estimation et d’envoyer une commande avec livraison dans toute l’Europe. Pour un autre format ou un emplacement différent, contactez hello@ice4riches.com.",
+          "L’atelier en ligne permet d’essayer votre logo sur le Deluxe Cube ou l’Old Fashioned, d’obtenir une estimation et de demander un devis avec livraison dans toute l’Europe. Pour un autre format ou un emplacement différent, contactez hello@ice4riches.com.",
         ] },
       ]}
       faq={[

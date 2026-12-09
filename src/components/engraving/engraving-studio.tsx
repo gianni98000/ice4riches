@@ -10,8 +10,8 @@ import {
 import { buildMark, readLogo, sampleLogo, type LogoSource, type Tone } from "./logo-preview";
 import styles from "./engraving-studio.module.css";
 
-const steps = ["Logo", "Glaçon", "Commande"];
-const titles = ["Déposez votre logo", "Façonnez votre glaçon", "Finalisez votre commande"];
+const steps = ["Logo", "Glaçon", "Devis"];
+const titles = ["Déposez votre logo", "Façonnez votre glaçon", "Demandez votre devis"];
 
 export function EngravingStudio() {
   const [step, setStep] = useState(0);
@@ -149,9 +149,9 @@ export function EngravingStudio() {
         {received ? (
           <div className={styles.confirmation}>
             <Check size={34} aria-hidden="true" />
-            <h2 ref={heading} tabIndex={-1}>Commande transmise</h2>
+            <h2 ref={heading} tabIndex={-1}>Demande de devis transmise</h2>
             <p>Votre référence <strong>{received}</strong></p>
-            <p>Ice4Riches vous contactera pour valider le logo, confirmer la livraison et vous transmettre les modalités de paiement avant production.</p>
+            <p>Ice4Riches vous contactera pour confirmer le logo, le tarif et la livraison, puis vous transmettre le devis.</p>
             <Link href="/">Retour à Ice4Riches</Link>
           </div>
         ) : (
@@ -219,8 +219,8 @@ export function EngravingStudio() {
                   </div>
                 </div>
                 <div className={styles.total}><span>Estimation TTC hors livraison</span><strong aria-live="polite">{money(engravingPrice(format, boxes, "other").ttc)}</strong></div>
-                <button className={styles.primary} type="button" disabled={isSample} onClick={() => goTo(2)}>Livraison et commande</button>
-                {isSample && <button type="button" className={styles.textButton} onClick={() => goTo(0)}>Importer mon logo pour commander</button>}
+                <button className={styles.primary} type="button" disabled={isSample} onClick={() => goTo(2)}>Préparer le devis</button>
+                {isSample && <button type="button" className={styles.textButton} onClick={() => goTo(0)}>Importer mon logo pour demander un devis</button>}
               </>
             )}
 
@@ -252,10 +252,10 @@ export function EngravingStudio() {
                 </dl>
               </details>
               <div className={styles.total}><span>Estimation TTC{price.shipping === null ? " hors livraison" : ", livraison incluse"}</span><strong aria-live="polite">{money(price.ttc)}</strong></div>
-              <label className={styles.consent}><input type="checkbox" name="autorisation-logo" value="oui" required /> <span>J’ai le droit d’utiliser ce logo et j’autorise Ice4Riches à le traiter avec mes coordonnées pour cette commande.</span></label>
-              <p className={styles.readability}>L’équipe valide le logo, le tarif et le créneau. Le paiement intégral s’effectue par virement sur confirmation, avant production.</p>
+              <label className={styles.consent}><input type="checkbox" name="autorisation-logo" value="oui" required /> <span>J’ai le droit d’utiliser ce logo et j’autorise Ice4Riches à le traiter avec mes coordonnées pour cette demande de devis.</span></label>
+              <p className={styles.readability}>L’équipe vous confirme le logo, le tarif et le créneau. La production démarre après votre accord sur le devis et le règlement par virement.</p>
               {failure && <p className={styles.error} role="alert">{failure}</p>}
-              <button className={styles.primary} type="submit" disabled={pending}>{pending ? "Transmission…" : "Envoyer ma commande"}</button>
+              <button className={styles.primary} type="submit" disabled={pending}>{pending ? "Transmission…" : "Demander un devis"}</button>
             </form>
 
             {step > 0 && <button className={styles.backButton} type="button" disabled={pending} onClick={() => goTo(step - 1)}><ArrowLeft size={17} /> Retour</button>}
